@@ -10,8 +10,16 @@ import user_dark from "./user.svg"
 import search_dark from "./search.svg"
 import moon from "./moon-light.svg"
 import sun from "./sun-dark.svg"
+import hero from './Hero.png'
+import plus_dark from "./plus (1).svg"
+import plus_light from "./plus.svg"
+import heart_active from"./heart-active.svg"
 
 export const assets = {
+   heart_active,
+    plus_light,
+    plus_dark,
+    hero,
     dark_nexora,
     light_nexora,
     search_light,
@@ -34,4 +42,5 @@ export const themedIcons = {
   user: { light: user_light, dark: user_dark },
   like: { light: like_light, dark: like_dark },
   themechanger: { light: moon, dark: sun },
+  addtocart:{light: plus_light, dark: plus_dark}
 }

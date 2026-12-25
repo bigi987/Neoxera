@@ -1,11 +1,13 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTheme } from '../Themecontext'
+import { useTranslation } from 'react-i18next'
 
 export default function Register() {
   const { getIcon, toggleTheme } = useTheme()
   const [showPassword, setShowpassword]=useState('false')
   const [theme, usestate] = useState('light')
+  const {t, i18n} = useTranslation()
 
   const togglePassword = () => {
     setShowpassword((prev) => !prev)
@@ -50,7 +52,7 @@ export default function Register() {
         className="w-full max-w-md bg-white border border-neutral-200 rounded-2xl p-8 shadow-sm"
       >
         <h1 className="text-2xl font-bold tracking-tight text-neutral-900 mb-6 text-center">
-          Registration
+          {t('register.title')}
         </h1>
         {error && (
           <p className="mb-4 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-600">
@@ -59,7 +61,7 @@ export default function Register() {
         )}
         <div className="mb-4">
           <label htmlFor="username" className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Username
+            {t('register.username')}
           </label>
           <input
             type="text"
@@ -67,13 +69,13 @@ export default function Register() {
             name="username"
             value={formData.username}
             onChange={handleChange}
-            placeholder="Username"
+            placeholder={t('register.usernamePlaceholder')}
             className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors"
           />
         </div>
         <div className="mb-4">
           <label htmlFor="email" className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Email
+            {t('register.email')}
           </label>
           <input
             type="email"
@@ -81,13 +83,13 @@ export default function Register() {
             name="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="Email"
+            placeholder={t('register.emailPlaceholder')}
             className="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors"
           />
         </div>
         <div className="mb-4">
           <label htmlFor="password" className="block text-sm font-medium text-neutral-700 mb-1.5">
-            Password
+           {t('register.password')}
           </label>
           <div className="relative">
             <input
@@ -96,7 +98,7 @@ export default function Register() {
               name="password"
               value={formData.password}
               onChange={handleChange}
-              placeholder="Password"
+              placeholder={t('register.passwordPlaceholder')}
               className="w-full rounded-lg border border-neutral-300 bg-white pl-3.5 pr-11 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors"
             />
             <button
@@ -115,7 +117,7 @@ export default function Register() {
             htmlFor="confirm-password"
             className="block text-sm font-medium text-neutral-700 mb-1.5"
           >
-            Confirm password
+            {t('register.confirmPassword')}
           </label>
           <div className="relative">
             <input
@@ -124,7 +126,7 @@ export default function Register() {
               name="confirm_password"
               value={formData.confirm_password}
               onChange={handleChange}
-              placeholder="Confirm password"
+              placeholder={t('register.confirmPasswordPlaceholder')}
               className="w-full rounded-lg border border-neutral-300 bg-white pl-3.5 pr-11 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900 transition-colors"
             />
             <button
@@ -142,7 +144,7 @@ export default function Register() {
           type="submit"
           className="w-full rounded-lg bg-neutral-900 py-2.5 text-sm font-semibold text-white hover:bg-neutral-800 active:bg-neutral-950 transition-colors cursor-pointer"
         >
-          Register
+           {t('register.submit')}
         </button>
 
         <div className="mt-5 flex flex-col items-center gap-2">
@@ -150,10 +152,10 @@ export default function Register() {
             to="/login"
             className="text-sm text-neutral-600 hover:text-neutral-900 underline underline-offset-4 transition-colors"
           >
-            Already have an account, go to login
+             {t('register.haveAccount')}
           </Link>
           <Link to="/" className="text-sm text-neutral-500 hover:text-neutral-900 transition-colors">
-            Go to home
+             {t('register.goHome')}
           </Link>
         </div>
       </form>

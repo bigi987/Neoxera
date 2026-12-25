@@ -2,16 +2,21 @@ import React, { useEffect, useState } from 'react'
 import { assets } from '../assets/assets'
 import { Link } from 'react-router-dom'
 import { useTheme } from '../Themecontext'
+import { useTranslation } from 'react-i18next'
 
 export default function Nav_bar() {
   const [theme,setTheme] = useState('light')
   const { getIcon, toggleTheme } = useTheme()
+  const {t, i18n} = useTranslation()
 
-  const [lang, setLang] = useState('ru')
+  const [lang, setLang] = useState('en')
 
   const handleChangeLang = (event) => {
-    setLang(event.target.value)
+    const newlang = event.target.value
+    localStorage.setItem('lang', newlang)
+    i18n.changeLanguage(newlang)
   }
+
   return (
     <header className="w-full bg-white border-b border-neutral-200 sticky top-0 z-50 transition-colors" id={theme}>
       <nav className="max-w-[1440px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
@@ -29,7 +34,7 @@ export default function Nav_bar() {
               to="/shop"
               className="text-sm font-semibold text-neutral-900 hover:text-neutral-500 transition-colors"
             >
-              Shop
+              {t('nav.shop')}
             </Link>
           </li>
           <li>
@@ -37,7 +42,7 @@ export default function Nav_bar() {
               to="/audio"
               className="text-sm font-semibold text-neutral-900 hover:text-neutral-500 transition-colors"
             >
-              Audio
+              {t('nav.audio')}
             </Link>
           </li>
           <li>
@@ -45,7 +50,7 @@ export default function Nav_bar() {
               to="/technology"
               className="text-sm font-semibold text-neutral-900 hover:text-neutral-500 transition-colors"
             >
-              Technology
+              {t('nav.technology')}
             </Link>
           </li>
           <li>
@@ -53,7 +58,7 @@ export default function Nav_bar() {
               to="/fashion"
               className="text-sm font-semibold text-neutral-900 hover:text-neutral-500 transition-colors"
             >
-              Fashion
+              {t('nav.fashion')}
             </Link>
           </li>
           <li>
@@ -61,7 +66,7 @@ export default function Nav_bar() {
               to="/lifestyle"
               className="text-sm font-semibold text-neutral-900 hover:text-neutral-500 transition-colors"
             >
-              Lifestyle
+              {t('nav.lifestyle')}
             </Link>
           </li>
         </ul>
@@ -70,7 +75,7 @@ export default function Nav_bar() {
           <select
             name="change-lang"
             id="change-lang"
-            value={lang}
+            value={i18n.resolvedLanguage || 'en'}
             onChange={handleChangeLang}
             className="text-xs font-medium text-neutral-700 bg-transparent border border-neutral-200 rounded-md px-2 py-1 cursor-pointer focus:outline-none focus:border-neutral-400 hover:border-neutral-400 transition-colors"
           >
