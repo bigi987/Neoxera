@@ -14,9 +14,13 @@ import hero from './Hero.png'
 import plus_dark from "./plus (1).svg"
 import plus_light from "./plus.svg"
 import heart_active from"./heart-active.svg"
+import fashion from './fashion.webp'
+import story from "./Story.png"
 
 export const assets = {
-   heart_active,
+    story,
+    fashion,
+    heart_active,
     plus_light,
     plus_dark,
     hero,

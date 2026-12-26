@@ -3,24 +3,30 @@ import { assets } from '../assets/assets'
 import { useTheme } from '../Themecontext'
 import './Trendsection.css'
 
-export default function Trendsection() {
+export default function Fashiontrendsection() {
   const [product, setProduct] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [add, setadd] = useState('false')
-  const [err, setErr] = useState()
+  const [loading, setLoading] = useState('true')
+  const [add, setAdd] = useState(() => new Set())  
+  const [err, setErr] = useState(null)
   const { getIcon } = useTheme()
 
-  const handleOnclick = () =>{
-    setadd((prev) = !prev)
+ const choosenFavorite = (id) => {
+    setAdd((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
+      return next
+    })
   }
-
-const ALLOWED_CATEGORIES = new Set([
-  'beauty',
-  'smartphones',
-  'laptops',
-  'mens-shoes',
-]);
-
+    const ALLOWED_CATEGORIES = new Set([
+        'tops',
+        'mens-shirts',
+        'womens-dresses',
+        'womens-shoes',
+    ])
   useEffect (() => {
       fetch ('https://dummyjson.com/products?limit=0')
       .then((res) =>{
@@ -55,7 +61,7 @@ const ALLOWED_CATEGORIES = new Set([
       <section className="trend-section">
         <div className="trend-header">
           <h1 className="trend-title">
-            Trending now<span className="trend-title-dot">.</span>
+            Wear your personality
           </h1>
         </div>
         <div className="trend-grid">
@@ -78,15 +84,16 @@ const ALLOWED_CATEGORIES = new Set([
     <section className="trend-section">
       <div className="trend-header">
         <h1 className="trend-title">
-          Trending now<span className="trend-title-dot">.</span>
+          Wear your personality
         </h1>
         <a href="/shop" className="trend-explore">
-          Explore all <span className="trend-explore-arrow" aria-hidden="true">↗</span>
+          Explore all
         </a>
       </div>
 
       <div className="trend-grid">
         {product.map((item) => {
+          const isFavorite = add.has(item.id)
           const discount = Math.round(item.discountPercentage || 0)
           const hasDiscount = discount >= 5
           const oldPrice = hasDiscount
@@ -106,14 +113,16 @@ const ALLOWED_CATEGORIES = new Set([
                 <button
                   type="button"
                   className="trend-like-btn"
+                  aria-pressed={add.has(item.id)}
                   aria-label={`Add ${item.title} to wishlist`}
+                  onClick={() => choosenFavorite(item.id)}
                 >
-                  <img
-                    src={getIcon('like') || assets.like_light}
-                    alt=""
-                    className="trend-like-icon"
-                  />
-                </button>
+              <img
+                src={add.has(item.id) ? assets.heart_active : assets.like_light}
+                alt=""
+                className="trend-like-icon"
+              />
+              </button>
                 <img
                   src={item.thumbnail}
                   alt={item.title}
@@ -161,4 +170,4 @@ const ALLOWED_CATEGORIES = new Set([
       </div>
     </section>
   )
-}
+}  
